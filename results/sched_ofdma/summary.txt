@@ -1,0 +1,2 @@
+pattern   ai   n  satDL  satUL   both  phone     ai  idleDL  idleUL    cDL    cUL    oDL    oUL
+DDDSU   0.00  10   0.00   0.59   0.00   0.00    nan    0.41    0.56   64.3    9.3  100.0   10.0

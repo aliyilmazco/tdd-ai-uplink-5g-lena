@@ -1,0 +1,13 @@
+key,value
+pattern,DL|S|UL|UL|DL|
+pattern_name,DSUUD
+num_ues,20
+num_ai,12
+bandwidth_hz,4e+07
+numerology,1
+gnb_tx_dbm,30
+ue_tx_dbm,23
+scheduler,ns3::NrMacSchedulerTdmaPF
+app_duration_s,3
+rng_run,1
+error_model,ns3::NrEesmIrT2

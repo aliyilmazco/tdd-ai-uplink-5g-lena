@@ -1,0 +1,12 @@
+# start 2026-12-01 17:20:37 jobs=10 extra=--scheduler=ns3::NrMacSchedulerOfdmaPF
+DDDSU_a0.00_s01 rc=0 27.9s
+DDDSU_a0.00_s07 rc=0 29.2s
+DDDSU_a0.00_s02 rc=0 30.7s
+DDDSU_a0.00_s08 rc=0 30.7s
+DDDSU_a0.00_s06 rc=0 30.9s
+DDDSU_a0.00_s03 rc=0 31.3s
+DDDSU_a0.00_s04 rc=0 31.4s
+DDDSU_a0.00_s05 rc=0 31.8s
+DDDSU_a0.00_s09 rc=0 25.6s
+DDDSU_a0.00_s10 rc=0 25.6s
+# end 2026-12-01 17:21:32 failed=0

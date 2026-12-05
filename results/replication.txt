@@ -1,0 +1,44 @@
+
+results/main vs results/main_rep: 36 runs, 12 points
+  byte-identical flow files: 29/36, slot files: 29/36
+  sat_both    runs changed   0/36, max per-run diff 0.0000; points changed  0/12, max per-point diff 0.0000
+  sat_dl      runs changed   0/36, max per-run diff 0.0000; points changed  0/12, max per-point diff 0.0000
+  sat_ul      runs changed   0/36, max per-run diff 0.0000; points changed  0/12, max per-point diff 0.0000
+  carried_dl  runs changed   0/36, max per-run diff 0.0000; points changed  0/12, max per-point diff 0.0000
+  carried_ul  runs changed   5/36, max per-run diff 0.0164; points changed  2/12, max per-point diff 0.0044
+  idle_dl     runs changed   0/36, max per-run diff 0.0000; points changed  0/12, max per-point diff 0.0000
+  idle_ul     runs changed   7/36, max per-run diff 0.0031; points changed  3/12, max per-point diff 0.0012
+  points whose S>=95% verdict changes: 0
+
+results/far_s60 vs results/far_s60_rep: 165 runs, 33 points
+  byte-identical flow files: 110/165, slot files: 127/165
+  sat_both    runs changed   2/165, max per-run diff 0.0500; points changed  2/33, max per-point diff 0.0100
+  sat_dl      runs changed   1/165, max per-run diff 0.0500; points changed  1/33, max per-point diff 0.0100
+  sat_ul      runs changed   1/165, max per-run diff 0.0500; points changed  1/33, max per-point diff 0.0100
+  carried_dl  runs changed   2/165, max per-run diff 0.0066; points changed  2/33, max per-point diff 0.0013
+  carried_ul  runs changed  49/165, max per-run diff 0.1048; points changed 11/33, max per-point diff 0.0426
+  idle_dl     runs changed   0/165, max per-run diff 0.0000; points changed  0/33, max per-point diff 0.0000
+  idle_ul     runs changed  38/165, max per-run diff 0.0058; points changed 10/33, max per-point diff 0.0010
+  points whose S>=95% verdict changes: 0
+
+results/far_cap_dl vs results/far_cap_dl_rep: 30 runs, 3 points
+  byte-identical flow files: 20/30, slot files: 20/30
+  sat_both    runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  sat_dl      runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  sat_ul      runs changed   1/30, max per-run diff 0.0500; points changed  1/3, max per-point diff 0.0050
+  carried_dl  runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  carried_ul  runs changed   2/30, max per-run diff 0.0131; points changed  1/3, max per-point diff 0.0003
+  idle_dl     runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  idle_ul     runs changed  10/30, max per-run diff 0.0024; points changed  1/3, max per-point diff 0.0000
+  points whose S>=95% verdict changes: 0
+
+results/far_cap_ul vs results/far_cap_ul_rep: 30 runs, 3 points
+  byte-identical flow files: 20/30, slot files: 30/30
+  sat_both    runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  sat_dl      runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  sat_ul      runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  carried_dl  runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  carried_ul  runs changed   2/30, max per-run diff 0.0033; points changed  1/3, max per-point diff 0.0007
+  idle_dl     runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  idle_ul     runs changed   0/30, max per-run diff 0.0000; points changed  0/3, max per-point diff 0.0000
+  points whose S>=95% verdict changes: 0

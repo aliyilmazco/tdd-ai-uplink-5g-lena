@@ -1,0 +1,3 @@
+base: 1296 map points
+far: 2704 map points
+scripts/run_rem.sh  638.95s user 118.23s system 341% cpu 3:41.87 total

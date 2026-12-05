@@ -1,0 +1,25 @@
+30 runs to do
+20/30 done, 0 failed, 78s
+30/30 done, 0 failed, 99s
+30 runs to do
+20/30 done, 0 failed, 35s
+30/30 done, 0 failed, 54s
+90 runs to do
+20/90 done, 0 failed, 53s
+40/90 done, 0 failed, 107s
+60/90 done, 0 failed, 139s
+80/90 done, 0 failed, 199s
+90/90 done, 0 failed, 212s
+capacity (IP Mbps): {'DDDSU': (160.4, 36.5), 'DSUUD': (119.5, 73.1), 'DSUUU': (78.6, 109.7)}
+S>=95%: rule agrees at 17/18 points
+   rule satisfied: 10 of 11 points reach the level; rule violated: 7 of 7 points miss it
+   mismatch results/nr DSUUD a=0.80 S=0.930 D/C=0.24 U/C=0.92
+S=100%: rule agrees at 13/18 points
+   rule satisfied: 6 of 11 points reach the level; rule violated: 7 of 7 points miss it
+   mismatch results/nr DDDSU a=0.00 S=0.990 D/C=0.64 U/C=0.28
+   mismatch results/nr DDDSU a=0.20 S=0.990 D/C=0.52 U/C=0.67
+   mismatch results/nr DSUUD a=0.00 S=0.960 D/C=0.86 U/C=0.14
+   mismatch results/nr DSUUD a=0.20 S=0.990 D/C=0.70 U/C=0.34
+   mismatch results/nr DSUUD a=0.80 S=0.930 D/C=0.24 U/C=0.92
+NR_CHECK_DONE
+scripts/run_nr_check.sh  2752.45s user 9.11s system 752% cpu 6:06.82 total
