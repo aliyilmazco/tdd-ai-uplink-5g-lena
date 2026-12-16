@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-2.0-only
+//
 // tdd-ai-uplink.cc
 //
 // Single 5G NR TDD cell (ns-3.48 + 5G-LENA v5.1). A fixed number of users is split

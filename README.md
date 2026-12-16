@@ -234,3 +234,6 @@ bit-identical (`results/replication.txt`, written by `scripts/run_replication.sh
 
 ### Expectations
 Expectations H1-H4 and their outcome are in `HYPOTHESES.md`.
+
+## License
+GPL-2.0-only, the license of ns-3 and the 5G-LENA module that the simulation is built on. See `LICENSE`.
