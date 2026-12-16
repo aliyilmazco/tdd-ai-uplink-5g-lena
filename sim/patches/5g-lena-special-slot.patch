@@ -1,0 +1,54 @@
+--- a/contrib/nr/model/nr-mac-scheduler-ns3.h
++++ b/contrib/nr/model/nr-mac-scheduler-ns3.h
+@@ -1050,6 +1050,10 @@
+     uint16_t m_bandwidth{0};         //!< Bandwidth in number of RBG
+     uint8_t m_dlCtrlSymbols{0};      //!< DL ctrl symbols (attribute)
+     uint8_t m_ulCtrlSymbols{0};      //!< UL ctrl symbols (attribute)
++    // tdd-ai-uplink patch: DL symbols (control included) of an S slot; 0 keeps the default
++    // S slot (all symbols except the UL control symbols carry DL). The remaining symbols
++    // model the guard period and the UL part of a real special slot and carry no data.
++    uint8_t m_specialSlotDlSymbols{0};
+     uint8_t m_srsCtrlSymbols{0};     //!< SRS symbols (attribute)
+     bool m_enableSrsInUlSlots{true}; //!< SRS allowed in UL slots (attribute)
+     bool m_enableSrsInFSlots{true};  //!< SRS allowed in F slots (attribute)
+--- a/contrib/nr/model/nr-mac-scheduler-ns3.cc
++++ b/contrib/nr/model/nr-mac-scheduler-ns3.cc
+@@ -156,6 +156,12 @@
+                           MakeUintegerAccessor(&NrMacSchedulerNs3::SetUlCtrlSyms,
+                                                &NrMacSchedulerNs3::GetUlCtrlSyms),
+                           MakeUintegerChecker<uint8_t>())
++            .AddAttribute("SpecialSlotDlSymbols",
++                          "tdd-ai-uplink patch: DL symbols (control included) of an S slot; "
++                          "0 keeps the default S slot",
++                          UintegerValue(0),
++                          MakeUintegerAccessor(&NrMacSchedulerNs3::m_specialSlotDlSymbols),
++                          MakeUintegerChecker<uint8_t>(0, 14))
+             .AddAttribute("SrsSymbols",
+                           "Number of symbols allocated for UL SRS",
+                           UintegerValue(1),
+@@ -1993,11 +1999,24 @@
+                     &NrMacSchedulerUeInfo::GetDlHarqVector,
+                     "DL");
+ 
++    // tdd-ai-uplink patch: in an S slot, keep the symbols between the last DL symbol and the
++    // UL control symbols free of DL data (guard period and UL part of a real special slot).
++    // A copy is passed so that the UL allocation map is not changed.
++    SlotElem ulForDl = ulAllocations;
++    if (params.m_slotType == LteNrTddSlotType::S && m_specialSlotDlSymbols > 0)
++    {
++        const uint8_t symPerSlot = m_macSchedSapUser->GetSymbolsPerSlot();
++        NS_ABORT_MSG_IF(m_specialSlotDlSymbols + m_ulCtrlSymbols > symPerSlot ||
++                            m_specialSlotDlSymbols <= m_dlCtrlSymbols,
++                        "Invalid SpecialSlotDlSymbols");
++        ulForDl.m_totUlSym += symPerSlot - m_specialSlotDlSymbols - m_ulCtrlSymbols;
++    }
++
+     DoScheduleDl(dlHarqFeedback,
+                  activeDlHarq,
+                  &activeDlUe,
+                  params.m_snfSf,
+-                 ulAllocations,
++                 ulForDl,
+                  &dlSlot.m_slotAllocInfo);
+ 
+     // if the number of allocated symbols is greater than GetUlCtrlSymbols (), then don't

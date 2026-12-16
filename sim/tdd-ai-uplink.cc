@@ -20,6 +20,15 @@
 //                       the map to a strip (see scripts/run_rem.sh for the reason).
 //   --tbTrace=1       : also write <tag>-tb.csv, one row per received transport block inside
 //                       the measurement window (direction, UE, symbols, RBs, MCS, SINR, CRC)
+//
+// Options added for the checks after peer review (REVIEW_CHECKS.md; defaults keep the runs
+// of the paper unchanged):
+//   --traffic=onoff   : every flow is an on-off source with exponential on and off times
+//                       (--onMs, --offMs, mean 50 ms each) and the same mean rate as CBR
+//   --beamforming=cellscan : 5G-LENA cell-scan beamforming instead of ideal direct-path
+//   --sSlotDlSyms=k   : DL symbols (control included) of the S slot; the symbols between
+//                       them and the UL control symbol stay empty (guard period and UL part
+//                       of a real special slot). Needs sim/patches/5g-lena-special-slot.patch.
 
 #include "ns3/antenna-module.h"
 #include "ns3/applications-module.h"
@@ -171,6 +180,21 @@ main(int argc, char* argv[])
     double remYMax = std::nan("");
     uint32_t remResY = 0;          // intervals along y inside the strip
     bool tbTrace = false;          // write <tag>-tb.csv (per transport block)
+    // Checks added after peer review (December 2026). The defaults keep the original runs.
+    // traffic=onoff: every flow is an on-off source with exponential on and off times of mean
+    // onMs and offMs; during an on period it sends at mean / duty, so its mean rate is the
+    // configured rate. traffic=cbr is the constant-bit-rate traffic of the main results.
+    std::string traffic = "cbr";
+    double onMs = 50.0;
+    double offMs = 50.0;
+    // direct: ideal direct-path beamforming (main results). cellscan: ideal cell-scan
+    // beamforming over a beam codebook, where UEs served by the same codebook beam share a
+    // beam identifier.
+    std::string beamforming = "direct";
+    // DL symbols (control included) of an S slot. 0 keeps the 5G-LENA S slot (13 DL symbols
+    // and 1 UL control symbol). 10 models a 10:2:2 special slot, 6 a 6:4:4 one; the symbols
+    // between DL and UL control carry no data (needs the scheduler patch in sim/patches).
+    uint32_t sSlotDlSyms = 0;
 
     CommandLine cmd(__FILE__);
     cmd.AddValue("pattern", "TDD pattern string, e.g. DL|DL|DL|S|UL|", pattern);
@@ -204,7 +228,15 @@ main(int argc, char* argv[])
     cmd.AddValue("remYMax", "REM strip: highest row (m); default remHalfWidth", remYMax);
     cmd.AddValue("remResY", "REM strip: intervals along y; default remRes", remResY);
     cmd.AddValue("tbTrace", "Write <tag>-tb.csv with one row per received transport block", tbTrace);
+    cmd.AddValue("traffic", "cbr or onoff", traffic);
+    cmd.AddValue("onMs", "On-off traffic: mean on time (ms)", onMs);
+    cmd.AddValue("offMs", "On-off traffic: mean off time (ms)", offMs);
+    cmd.AddValue("beamforming", "direct (ideal direct path) or cellscan (ideal cell scan)", beamforming);
+    cmd.AddValue("sSlotDlSyms", "DL symbols of an S slot (control included); 0 = 5G-LENA default", sSlotDlSyms);
     cmd.Parse(argc, argv);
+    NS_ABORT_MSG_UNLESS(traffic == "cbr" || traffic == "onoff", "traffic must be cbr or onoff");
+    NS_ABORT_MSG_UNLESS(beamforming == "direct" || beamforming == "cellscan",
+                        "beamforming must be direct or cellscan");
 
     RngSeedManager::SetSeed(1);
     RngSeedManager::SetRun(rngRun);
@@ -286,7 +318,10 @@ main(int argc, char* argv[])
     channelHelper->AssignChannelsToBands({band});
     BandwidthPartInfoPtrVector allBwps = CcBwpCreator::GetAllBwps({band});
 
-    bfHelper->SetAttribute("BeamformingMethod", TypeIdValue(DirectPathBeamforming::GetTypeId()));
+    bfHelper->SetAttribute("BeamformingMethod",
+                           TypeIdValue(beamforming == "cellscan"
+                                           ? CellScanBeamforming::GetTypeId()
+                                           : DirectPathBeamforming::GetTypeId()));
     epcHelper->SetAttribute("S1uLinkDelay", TimeValue(MilliSeconds(0)));
 
     nrHelper->SetUeAntennaAttribute("NumRows", UintegerValue(1));
@@ -299,6 +334,10 @@ main(int argc, char* argv[])
                                      PointerValue(CreateObject<IsotropicAntennaModel>()));
 
     nrHelper->SetSchedulerTypeId(TypeId::LookupByName(scheduler));
+    if (sSlotDlSyms > 0)
+    {
+        nrHelper->SetSchedulerAttribute("SpecialSlotDlSymbols", UintegerValue(sSlotDlSyms));
+    }
     if (!errorModel.empty())
     {
         nrHelper->SetUlErrorModel(errorModel);
@@ -364,19 +403,51 @@ main(int argc, char* argv[])
         remHelper->CreateRem(gnbDevs, ueDevs.Get(0), 0);
     }
 
-    // ---- Traffic: CBR UDP in both directions for every UE ----
+    // ---- Traffic: CBR (or on-off) UDP in both directions for every UE ----
     const uint16_t dlPort = 1000;
     const uint16_t ulPort = 2000;
     ApplicationContainer servers;
     ApplicationContainer clients;
+    const bool onoff = (traffic == "onoff");
 
-    UdpServerHelper ulSink(ulPort);
-    servers.Add(ulSink.Install(remoteHost));
-    UdpServerHelper dlSink(dlPort);
-    servers.Add(dlSink.Install(ueNodes));
+    if (onoff)
+    {
+        // On-off packets carry no sequence header, so a plain packet sink receives them.
+        PacketSinkHelper ulSink("ns3::UdpSocketFactory",
+                                InetSocketAddress(Ipv4Address::GetAny(), ulPort));
+        servers.Add(ulSink.Install(remoteHost));
+        PacketSinkHelper dlSink("ns3::UdpSocketFactory",
+                                InetSocketAddress(Ipv4Address::GetAny(), dlPort));
+        servers.Add(dlSink.Install(ueNodes));
+    }
+    else
+    {
+        UdpServerHelper ulSink(ulPort);
+        servers.Add(ulSink.Install(remoteHost));
+        UdpServerHelper dlSink(dlPort);
+        servers.Add(dlSink.Install(ueNodes));
+    }
 
     Ptr<UniformRandomVariable> jitter = CreateObject<UniformRandomVariable>();
     jitter->SetStream(900001);
+
+    const double duty = onMs / (onMs + offMs);
+    std::ostringstream onRv;
+    onRv << "ns3::ExponentialRandomVariable[Mean=" << onMs / 1000.0 << "]";
+    std::ostringstream offRv;
+    offRv << "ns3::ExponentialRandomVariable[Mean=" << offMs / 1000.0 << "]";
+    // One on-off source per flow; streams 1000000 + 10 * UE (+5 for UL) keep each source's
+    // on and off times fixed for a given rngRun, whatever the AI share or pattern.
+    auto makeOnOff = [&](Address dest, double mbps, Ptr<Node> node, int64_t stream) {
+        OnOffHelper h("ns3::UdpSocketFactory", dest);
+        h.SetAttribute("OnTime", StringValue(onRv.str()));
+        h.SetAttribute("OffTime", StringValue(offRv.str()));
+        h.SetAttribute("DataRate", DataRateValue(DataRate(mbps / duty * 1e6)));
+        h.SetAttribute("PacketSize", UintegerValue(pktSize));
+        ApplicationContainer app = h.Install(node);
+        app.Get(0)->AssignStreams(stream);
+        return app;
+    };
 
     std::map<uint32_t, uint32_t> ipToUe; // Ipv4 address (as uint) -> UE index
     for (uint32_t i = 0; i < numUes; ++i)
@@ -385,6 +456,25 @@ main(int argc, char* argv[])
         ipToUe[ueAddr.Get()] = i;
         double dlMbps = isAi(i) ? aiDlMbps : phoneDlMbps;
         double ulMbps = isAi(i) ? aiUlMbps : phoneUlMbps;
+
+        if (onoff)
+        {
+            ApplicationContainer a = makeOnOff(InetSocketAddress(ueAddr, dlPort),
+                                               dlMbps,
+                                               remoteHost,
+                                               1000000 + 10 * i);
+            a.Start(Seconds(appStart + jitter->GetValue(0.0, 0.01)));
+            a.Stop(simStop);
+            clients.Add(a);
+            ApplicationContainer b = makeOnOff(InetSocketAddress(remoteHostAddr, ulPort),
+                                               ulMbps,
+                                               ueNodes.Get(i),
+                                               1000000 + 10 * i + 5);
+            b.Start(Seconds(appStart + jitter->GetValue(0.0, 0.01)));
+            b.Stop(simStop);
+            clients.Add(b);
+            continue;
+        }
 
         UdpClientHelper dl(ueAddr, dlPort);
         dl.SetAttribute("MaxPackets", UintegerValue(0xFFFFFFFF));
@@ -450,7 +540,7 @@ main(int argc, char* argv[])
         }
         else
         {
-            continue; // not one of our CBR flows
+            continue; // not one of the scenario's CBR flows
         }
         std::string cls = isAi(ue) ? "ai" : "phone";
         double offered = (dir == "DL") ? (isAi(ue) ? aiDlMbps : phoneDlMbps)
@@ -490,7 +580,15 @@ main(int argc, char* argv[])
          << "ue_tx_dbm," << ueTxPower << "\n"
          << "scheduler," << scheduler << "\n"
          << "app_duration_s," << appDuration << "\n"
-         << "rng_run," << rngRun << "\n";
+         << "rng_run," << rngRun << "\n"
+         << "traffic," << traffic << "\n"
+         << "beamforming," << beamforming << "\n"
+         << "s_slot_dl_syms," << sSlotDlSyms << "\n";
+    if (onoff)
+    {
+        meta << "on_ms," << onMs << "\n"
+             << "off_ms," << offMs << "\n";
+    }
     if (!errorModel.empty())
     {
         meta << "error_model," << errorModel << "\n";

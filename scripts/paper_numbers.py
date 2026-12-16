@@ -174,11 +174,13 @@ def main():
     print("  full offered rates (5 seeds), S (%): " + "; ".join(
         f"{p} " + " ".join(f"{100 * a:.0f}:{100 * full[(p, a)]['sat_both']:.0f}" for a in fs) for p in PATTERNS))
     print(f"  full offered rates: highest S of any point {pct(max(v['sat_both'] for v in full.values()))}%")
-    f6 = summ("far_s60")
+    # results/far_s60 also holds DDSUU and 7:3 runs (seeds 6-10); the paper uses the three main patterns
+    f6 = {k: v for k, v in summ("far_s60").items() if k[0] in PATTERNS}
     s6 = sorted({k[1] for k in f6})
     for p in PATTERNS:
         print(f"  rates x0.6, {p} S: " + " ".join(f"{100 * a:.0f}:{100 * f6[(p, a)]['sat_both']:.0f}" for a in s6))
-    print("  rates x0.6, largest 95% half-width:", pct(max(v["sat_both_ci"] for v in f6.values())), "points (5 seeds)")
+    print("  rates x0.6, largest 95% half-width:", pct(max(v["sat_both_ci"] for v in f6.values())), "points",
+          f"({'/'.join(str(n) for n in sorted({int(v['n_runs']) for v in f6.values()}))} seeds per point)")
     print("  rates x0.6, patterns with S >= 95% per share: " + "; ".join(
         f"{100 * a:.0f}: {'+'.join(p for p in PATTERNS if f6[(p, a)]['sat_both'] >= 0.95 - 1e-9) or 'none'}" for a in s6))
     print("  rates x0.6, best pattern per share: " + "; ".join(
@@ -213,8 +215,10 @@ def main():
             print(f"  {d} {p}: " + " ".join(f"{100 * a:.0f}:{pct(x[(p, a)]['sat_both'])}" for a in sorted({k[1] for k in x})))
 
     if os.path.exists(os.path.join(R, "nr", "summary.csv")):
-        section("NR error model (ns3::NrEesmIrT2), capacity on seeds 11-20 and reduced sweep (5 seeds)")
-        nd, nu, ns = summ("nr_cap_dl"), summ("nr_cap_ul"), summ("nr")
+        nd, nu = summ("nr_cap_dl"), summ("nr_cap_ul")
+        ns = {k: v for k, v in summ("nr").items() if k[0] in PATTERNS}
+        section("NR error model (ns3::NrEesmIrT2), capacity on seeds 11-20 and sweep "
+                f"({'/'.join(str(n) for n in sorted({int(v['n_runs']) for v in ns.values()}))} seeds per point)")
         ncap = {}
         for p, a_dl, a_ul in (("DDDSU", 4, 1), ("DSUUD", 3, 2), ("DSUUU", 2, 3)):
             c = (nd[(p, 0.0)]["carried_dl"], nd[(p, 0.0)]["carried_dl_ci"], nu[(p, 1.0)]["carried_ul"], nu[(p, 1.0)]["carried_ul_ci"])

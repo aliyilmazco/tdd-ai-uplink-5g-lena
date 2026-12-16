@@ -1,0 +1,14 @@
+# start 2026-12-14 22:38:35 jobs=10 extra=--beamforming=cellscan --scheduler=ns3::NrMacSchedulerOfdmaPF
+DDDSU_a0.00_s01 rc=0 23.6s
+DDDSU_a0.00_s07 rc=0 24.7s
+DDDSU_a0.00_s06 rc=0 24.9s
+DDDSU_a0.00_s05 rc=0 25.6s
+DDDSU_a0.00_s03 rc=0 25.6s
+DDDSU_a0.00_s02 rc=0 27.0s
+DDDSU_a0.00_s08 rc=0 27.3s
+DDDSU_a0.00_s04 rc=0 27.5s
+DDDSU_a0.00_s10 rc=0 15.9s
+DDDSU_a0.00_s09 rc=0 17.0s
+# end 2026-12-14 22:39:16 failed=0
+# start 2026-12-14 23:27:39 jobs=0 extra=--beamforming=cellscan --scheduler=ns3::NrMacSchedulerOfdmaPF
+# end 2026-12-14 23:27:39 failed=0

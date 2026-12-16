@@ -1,0 +1,24 @@
+# start 2026-12-14 21:27:52 jobs=20 extra=--phoneDlMbps=15 --phoneUlMbps=0.1
+DDSUU_a0.00_s18 rc=0 29.6s
+DDSUU_a0.00_s15 rc=0 29.9s
+DDSUU_a0.00_s14 rc=0 30.0s
+DDSUU_a0.00_s11 rc=0 30.8s
+DDSUU_a0.00_s12 rc=0 31.0s
+DDSUU_a0.00_s16 rc=0 31.9s
+DDSUU_a0.00_s13 rc=0 32.0s
+DDSUU_a0.00_s17 rc=0 32.2s
+DDDDDDSUUU_a0.00_s11 rc=0 27.8s
+DDDDDDSUUU_a0.00_s12 rc=0 27.9s
+DDDDDDSUUU_a0.00_s15 rc=0 26.9s
+DDDDDDSUUU_a0.00_s14 rc=0 27.4s
+DDDDDDSUUU_a0.00_s13 rc=0 29.4s
+DDSUU_a0.00_s19 rc=0 30.8s
+DDDDDDSUUU_a0.00_s16 rc=0 29.4s
+DDSUU_a0.00_s20 rc=0 31.8s
+DDDDDDSUUU_a0.00_s18 rc=0 21.0s
+DDDDDDSUUU_a0.00_s19 rc=0 22.0s
+DDDDDDSUUU_a0.00_s17 rc=0 23.4s
+DDDDDDSUUU_a0.00_s20 rc=0 22.8s
+# end 2026-12-14 21:29:14 failed=0
+# start 2026-12-14 23:27:39 jobs=0 extra=--phoneDlMbps=15 --phoneUlMbps=0.1
+# end 2026-12-14 23:27:39 failed=0

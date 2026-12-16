@@ -1,0 +1,14 @@
+# start 2026-12-14 22:39:16 jobs=10 extra=--beamforming=cellscan
+DDDSU_a0.00_s01 rc=0 24.9s
+DDDSU_a0.00_s04 rc=0 25.0s
+DDDSU_a0.00_s07 rc=0 25.1s
+DDDSU_a0.00_s03 rc=0 25.1s
+DDDSU_a0.00_s06 rc=0 25.3s
+DDDSU_a0.00_s05 rc=0 25.5s
+DDDSU_a0.00_s02 rc=0 25.5s
+DDDSU_a0.00_s08 rc=0 26.0s
+DDDSU_a0.00_s10 rc=0 16.2s
+DDDSU_a0.00_s09 rc=0 16.4s
+# end 2026-12-14 22:39:57 failed=0
+# start 2026-12-14 23:27:39 jobs=0 extra=--beamforming=cellscan
+# end 2026-12-14 23:27:39 failed=0

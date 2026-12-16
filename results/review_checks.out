@@ -1,0 +1,228 @@
+== 21:15:54 results/p_ddsuu
+130 runs to do
+20/130 done, 0 failed, 99s
+40/130 done, 0 failed, 165s
+60/130 done, 0 failed, 241s
+80/130 done, 0 failed, 284s
+100/130 done, 0 failed, 343s
+120/130 done, 0 failed, 382s
+130/130 done, 0 failed, 408s
+== 21:22:42 results/p_73
+130 runs to do
+20/130 done, 0 failed, 82s
+40/130 done, 0 failed, 129s
+60/130 done, 0 failed, 177s
+80/130 done, 0 failed, 213s
+100/130 done, 0 failed, 259s
+120/130 done, 0 failed, 289s
+130/130 done, 0 failed, 310s
+== 21:27:52 results/cap_dl_new
+20 runs to do
+20/20 done, 0 failed, 82s
+== 21:29:14 results/cap_ul_new
+20 runs to do
+20/20 done, 0 failed, 37s
+== 21:29:51 results/chan_check
+2 runs to do
+2/2 done, 0 failed, 12s
+== 21:30:03 results/far_sat_tb_dl
+50 runs to do
+20/50 done, 0 failed, 96s
+40/50 done, 0 failed, 172s
+50/50 done, 0 failed, 209s
+== 21:33:33 results/far_sat_tb_ul
+50 runs to do
+20/50 done, 0 failed, 45s
+40/50 done, 0 failed, 94s
+50/50 done, 0 failed, 106s
+== 21:35:19 results/sat_tb_dl
+50 runs to do
+20/50 done, 0 failed, 88s
+40/50 done, 0 failed, 160s
+50/50 done, 0 failed, 194s
+== 21:38:33 results/sat_tb_ul
+50 runs to do
+20/50 done, 0 failed, 39s
+40/50 done, 0 failed, 80s
+50/50 done, 0 failed, 91s
+== 21:40:04 results/far_s60
+275 runs to do
+20/275 done, 0 failed, 49s
+40/275 done, 0 failed, 75s
+60/275 done, 0 failed, 119s
+80/275 done, 0 failed, 165s
+100/275 done, 0 failed, 199s
+120/275 done, 0 failed, 258s
+140/275 done, 0 failed, 300s
+160/275 done, 0 failed, 346s
+180/275 done, 0 failed, 399s
+200/275 done, 0 failed, 448s
+220/275 done, 0 failed, 478s
+240/275 done, 0 failed, 531s
+260/275 done, 0 failed, 565s
+275/275 done, 0 failed, 585s
+== 21:49:50 results/sslot10
+650 runs to do
+20/650 done, 0 failed, 74s
+40/650 done, 0 failed, 116s
+60/650 done, 0 failed, 164s
+80/650 done, 0 failed, 198s
+100/650 done, 0 failed, 235s
+120/650 done, 0 failed, 259s
+140/650 done, 0 failed, 324s
+160/650 done, 0 failed, 379s
+180/650 done, 0 failed, 454s
+200/650 done, 0 failed, 496s
+220/650 done, 0 failed, 552s
+240/650 done, 0 failed, 590s
+260/650 done, 0 failed, 637s
+280/650 done, 0 failed, 683s
+300/650 done, 0 failed, 741s
+320/650 done, 0 failed, 787s
+340/650 done, 0 failed, 841s
+360/650 done, 0 failed, 877s
+380/650 done, 0 failed, 922s
+400/650 done, 0 failed, 977s
+420/650 done, 0 failed, 1044s
+440/650 done, 0 failed, 1107s
+460/650 done, 0 failed, 1155s
+480/650 done, 0 failed, 1204s
+500/650 done, 0 failed, 1242s
+520/650 done, 0 failed, 1282s
+540/650 done, 0 failed, 1340s
+560/650 done, 0 failed, 1384s
+580/650 done, 0 failed, 1423s
+600/650 done, 0 failed, 1459s
+620/650 done, 0 failed, 1494s
+640/650 done, 0 failed, 1523s
+650/650 done, 0 failed, 1537s
+== 22:15:27 results/sslot10_cap_dl
+50 runs to do
+20/50 done, 0 failed, 68s
+40/50 done, 0 failed, 129s
+50/50 done, 0 failed, 150s
+== 22:17:57 results/sslot10_cap_ul
+50 runs to do
+20/50 done, 0 failed, 35s
+40/50 done, 0 failed, 71s
+50/50 done, 0 failed, 81s
+== 22:19:18 results/onoff50
+650 runs to do
+20/650 done, 0 failed, 48s
+40/650 done, 0 failed, 78s
+60/650 done, 0 failed, 115s
+80/650 done, 0 failed, 142s
+100/650 done, 0 failed, 170s
+120/650 done, 0 failed, 190s
+140/650 done, 0 failed, 243s
+160/650 done, 0 failed, 283s
+180/650 done, 0 failed, 325s
+200/650 done, 0 failed, 357s
+220/650 done, 0 failed, 395s
+240/650 done, 0 failed, 430s
+260/650 done, 0 failed, 463s
+280/650 done, 0 failed, 514s
+300/650 done, 0 failed, 563s
+320/650 done, 0 failed, 608s
+340/650 done, 0 failed, 640s
+360/650 done, 0 failed, 668s
+380/650 done, 0 failed, 697s
+400/650 done, 0 failed, 749s
+420/650 done, 0 failed, 791s
+440/650 done, 0 failed, 830s
+460/650 done, 0 failed, 863s
+480/650 done, 0 failed, 899s
+500/650 done, 0 failed, 933s
+520/650 done, 0 failed, 965s
+540/650 done, 0 failed, 1004s
+560/650 done, 0 failed, 1037s
+580/650 done, 0 failed, 1064s
+600/650 done, 0 failed, 1095s
+620/650 done, 0 failed, 1121s
+640/650 done, 0 failed, 1148s
+650/650 done, 0 failed, 1157s
+== 22:38:35 results/cellscan_ofdma
+10 runs to do
+10/10 done, 0 failed, 41s
+== 22:39:16 results/cellscan_tdma
+10 runs to do
+10/10 done, 0 failed, 41s
+== 22:39:57 results/nr
+560 runs to do
+20/560 done, 0 failed, 65s
+40/560 done, 0 failed, 102s
+60/560 done, 0 failed, 143s
+80/560 done, 0 failed, 168s
+100/560 done, 0 failed, 196s
+120/560 done, 0 failed, 271s
+140/560 done, 0 failed, 325s
+160/560 done, 0 failed, 377s
+180/560 done, 0 failed, 411s
+200/560 done, 0 failed, 454s
+220/560 done, 0 failed, 505s
+240/560 done, 0 failed, 562s
+260/560 done, 0 failed, 609s
+280/560 done, 0 failed, 648s
+300/560 done, 0 failed, 684s
+320/560 done, 0 failed, 758s
+340/560 done, 0 failed, 816s
+360/560 done, 0 failed, 876s
+380/560 done, 0 failed, 913s
+400/560 done, 0 failed, 959s
+420/560 done, 0 failed, 991s
+440/560 done, 0 failed, 1048s
+460/560 done, 0 failed, 1087s
+480/560 done, 0 failed, 1129s
+500/560 done, 0 failed, 1157s
+520/560 done, 0 failed, 1195s
+540/560 done, 0 failed, 1223s
+560/560 done, 0 failed, 1252s
+== 23:00:49 results/onoff500
+325 runs to do
+20/325 done, 0 failed, 36s
+40/325 done, 0 failed, 61s
+60/325 done, 0 failed, 82s
+80/325 done, 0 failed, 114s
+100/325 done, 0 failed, 149s
+120/325 done, 0 failed, 177s
+140/325 done, 0 failed, 214s
+160/325 done, 0 failed, 245s
+180/325 done, 0 failed, 273s
+200/325 done, 0 failed, 307s
+220/325 done, 0 failed, 338s
+240/325 done, 0 failed, 368s
+260/325 done, 0 failed, 397s
+280/325 done, 0 failed, 428s
+300/325 done, 0 failed, 451s
+320/325 done, 0 failed, 476s
+325/325 done, 0 failed, 478s
+== 23:08:48 results/sslot6
+325 runs to do
+20/325 done, 0 failed, 65s
+40/325 done, 0 failed, 98s
+60/325 done, 0 failed, 130s
+80/325 done, 0 failed, 177s
+100/325 done, 0 failed, 238s
+120/325 done, 0 failed, 275s
+140/325 done, 0 failed, 321s
+160/325 done, 0 failed, 354s
+180/325 done, 0 failed, 400s
+200/325 done, 0 failed, 438s
+220/325 done, 0 failed, 505s
+240/325 done, 0 failed, 542s
+260/325 done, 0 failed, 588s
+280/325 done, 0 failed, 639s
+300/325 done, 0 failed, 678s
+320/325 done, 0 failed, 710s
+325/325 done, 0 failed, 717s
+== 23:20:44 results/sslot6_cap_dl
+50 runs to do
+20/50 done, 0 failed, 64s
+40/50 done, 0 failed, 117s
+50/50 done, 0 failed, 140s
+== 23:23:04 results/sslot6_cap_ul
+50 runs to do
+20/50 done, 0 failed, 34s
+40/50 done, 0 failed, 70s
+50/50 done, 0 failed, 80s
+== 23:24:25 REVIEW_CHECKS_DONE

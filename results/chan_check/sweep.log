@@ -1,0 +1,6 @@
+# start 2026-12-14 21:29:51 jobs=2 extra=--minDist=20 --maxDist=250 --phoneDlMbps=3 --phoneUlMbps=0.3 --aiDlMbps=0.3 --aiUlMbps=2.4 --tbTrace=1
+DSUUD_a0.50_s01 rc=0 11.4s
+DSUUD_a0.50_s02 rc=0 12.5s
+# end 2026-12-14 21:30:03 failed=0
+# start 2026-12-14 23:27:39 jobs=0 extra=--minDist=20 --maxDist=250 --phoneDlMbps=3 --phoneUlMbps=0.3 --aiDlMbps=0.3 --aiUlMbps=2.4 --tbTrace=1
+# end 2026-12-14 23:27:39 failed=0

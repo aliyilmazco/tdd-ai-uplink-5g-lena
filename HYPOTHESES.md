@@ -50,7 +50,7 @@ devices grows, which TDD frame pattern satisfies the demand of more users?
 - H1: With 0 % AI devices, DDDSU satisfies the most users.
 - H2: As the AI share grows, uplink satisfaction under DDDSU falls first and fastest.
 - H3: There is a crossover share above which a UL-heavier pattern (DSUUD or DSUUU) satisfies
-  more users than DDDSU; we expect it between 25 % and 50 %.
+  more users than DDDSU; expected between 25 % and 50 %.
 - H4: At high AI shares DDDSU leaves a large part of its DL data resources idle while its UL
   resources are saturated (pattern–demand mismatch).
 

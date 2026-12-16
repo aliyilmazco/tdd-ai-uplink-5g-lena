@@ -15,7 +15,7 @@ from collections import defaultdict
 
 from scipy import stats as st
 
-PATTERN_ORDER = ["DDDSU", "DSUUD", "DSUUU"]
+PATTERN_ORDER = ["DDDSU", "DSUUD", "DSUUU", "DDSUU", "DDDDDDSUUU"]
 
 
 def per_run(flows_path, slots_path, thr):

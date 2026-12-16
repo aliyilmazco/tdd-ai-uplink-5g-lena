@@ -17,6 +17,9 @@ PATTERNS = {
     "DDDSU": "DL|DL|DL|S|UL|",
     "DSUUD": "DL|S|UL|UL|DL|",
     "DSUUU": "DL|S|UL|UL|UL|",
+    # Added after peer review: the unshifted balanced pattern and a 7:3 pattern (10 slots).
+    "DDSUU": "DL|DL|S|UL|UL|",
+    "DDDDDDSUUU": "DL|DL|DL|DL|DL|DL|S|UL|UL|UL|",
 }
 
 

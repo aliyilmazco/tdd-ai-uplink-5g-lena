@@ -1,0 +1,54 @@
+== 23:27:39 results/p_ddsuu
+0 runs to do
+== 23:27:39 results/p_73
+0 runs to do
+== 23:27:39 results/cap_dl_new
+0 runs to do
+== 23:27:39 results/cap_ul_new
+0 runs to do
+== 23:27:39 results/chan_check
+0 runs to do
+== 23:27:39 results/far_sat_tb_dl
+0 runs to do
+== 23:27:39 results/far_sat_tb_ul
+0 runs to do
+== 23:27:39 results/sat_tb_dl
+0 runs to do
+== 23:27:39 results/sat_tb_ul
+0 runs to do
+== 23:27:39 results/far_s60
+0 runs to do
+== 23:27:39 results/sslot10
+0 runs to do
+== 23:27:39 results/sslot10_cap_dl
+0 runs to do
+== 23:27:39 results/sslot10_cap_ul
+0 runs to do
+== 23:27:39 results/onoff50
+0 runs to do
+== 23:27:39 results/cellscan_ofdma
+0 runs to do
+== 23:27:39 results/cellscan_tdma
+0 runs to do
+== 23:27:39 results/nr
+0 runs to do
+== 23:27:39 results/onoff500
+0 runs to do
+== 23:27:40 results/sslot6
+0 runs to do
+== 23:27:40 results/sslot6_cap_dl
+0 runs to do
+== 23:27:40 results/sslot6_cap_ul
+0 runs to do
+== 23:27:40 REVIEW_CHECKS_DONE
+== 23:27:40 results/nr_sat_tb_dl
+50 runs to do
+20/50 done, 0 failed, 78s
+40/50 done, 0 failed, 138s
+50/50 done, 0 failed, 168s
+== 23:30:27 results/nr_sat_tb_ul
+50 runs to do
+20/50 done, 0 failed, 34s
+40/50 done, 0 failed, 72s
+50/50 done, 0 failed, 83s
+== 23:31:50 REVIEW_CHECKS_C10_DONE
