@@ -1,7 +1,9 @@
 # TDD pattern vs uplink-heavy AI device share in a 5G NR cell (ns-3 / 5G-LENA)
 
-Simulation code and results of the study "Time Division Duplex Pattern Efficiency for
-Uplink-Heavy AI Device Traffic in 5G New Radio" (Ali Yılmaz and Yunus Özen, Yalova University).
+Simulation code and results of the paper "Time Division Duplex Pattern Efficiency for
+Uplink-Heavy AI Device Traffic in 5G New Radio" (Ali Yılmaz and Yunus Özen, Yalova University),
+published in the [ForisConf December 2026 Proceedings Book](https://forisconf.org/proceedings/2026-12),
+pp. 72-77 (open access). See [Citation](#citation).
 
 ## Question
 In a single 5G NR TDD cell with 20 users, as the share of uplink-heavy AI devices grows,
@@ -68,7 +70,7 @@ rule. `REVIEW_CHECKS.md` holds the predictions written before these runs and the
 - `scripts/check_scheduler.py`: compares the two traced runs (used by `run_scheduler_check.sh`)
 - `scripts/run_review_checks.sh`: all runs of `REVIEW_CHECKS.md`
 - `scripts/tb_shares.py`: reduces transport block traces to per-UE resource shares (`shares.csv`)
-- `scripts/check_review.py`: evaluates `REVIEW_CHECKS.md` and prints the results quoted in the study
+- `scripts/check_review.py`: evaluates `REVIEW_CHECKS.md` and prints the results quoted in the paper
 - `scripts/run_rem.sh`: UE drop and mean SNR map of both cells, then the scenario figure
 - `scripts/run_replication.sh`: repeats stored runs, writes `results/replication.txt`
 - `scripts/check_replication.py`: compares stored runs with their repetitions
@@ -77,7 +79,7 @@ rule. `REVIEW_CHECKS.md` holds the predictions written before these runs and the
 - `scripts/plot.py`: result figures (vector PDF), `plot.py <sweep_dir> <fig_dir>`
 - `scripts/plot_sat_cells.py`: satisfied users of both cells side by side (`figures/sat_cells.pdf`)
 - `scripts/plot_scenario.py`: scenario figure (UE drop on the SNR map)
-- `scripts/paper_numbers.py`: prints the results quoted in the study from `results/`
+- `scripts/paper_numbers.py`: prints the results quoted in the paper from `results/`
 - `scripts/demo.sh`: one run with a short summary
 - `figures/`: baseline-cell figures and `scenario.pdf/png`; `figures/far/`: larger-cell figures
 - `results/`: raw per-run CSVs (`<tag>-flows.csv`, `-slots.csv`, `-meta.csv`), `sweep.log`,
@@ -93,7 +95,7 @@ rule. `REVIEW_CHECKS.md` holds the predictions written before these runs and the
 | `sched_ofdma` | 10 | DDDSU, no AI devices, OFDMA PF scheduler, seeds 1-10 |
 | `sched_trace` | 2 | traced TDMA PF and OFDMA PF runs and `summary.txt` (transport block traces are not kept) |
 | `far` | 90 | larger cell (20-250 m), baseline rates, 20% grid, 5 seeds |
-| `far_s60` | 440 | larger cell, all offered rates scaled by 0.6, 10% grid: 330 runs with the three patterns (seeds 1-10), 110 with DDSUU and 7:3 (seeds 6-10, not used in the study) |
+| `far_s60` | 440 | larger cell, all offered rates scaled by 0.6, 10% grid: 330 runs with the three patterns (seeds 1-10), 110 with DDSUU and 7:3 (seeds 6-10, not used in the paper) |
 | `far_s60_rep` | 165 | repetition of `far_s60`, seeds 1-5 |
 | `far_cap_dl`, `far_cap_ul` | 30 each | larger-cell capacity, seeds 11-20 |
 | `far_cap_dl_rep`, `far_cap_ul_rep` | 30 each | repetition of the larger-cell capacity runs |
@@ -175,7 +177,7 @@ done
 .venv/bin/python scripts/check_rule.py
 .venv/bin/python scripts/check_rule.py results/far_cap_dl results/far_cap_ul results/far_s60:4:0.6
 
-# 12. The results quoted in the study
+# 12. The results quoted in the paper
 .venv/bin/python scripts/paper_numbers.py
 .venv/bin/python scripts/check_review.py
 ```
@@ -212,7 +214,7 @@ slots carry a retransmission. Over 10 seeds (`results/sched_ofdma` against `resu
 DDDSU without AI devices) OFDMA PF carried 64.3 +- 0.65 Mbps of the 102 Mbps DL offer and left
 41% of the DL data resources unused; TDMA PF carried the offer in full. The effect first
 showed in the one-seed run `results/smoke`. `scripts/run_scheduler_check.sh` regenerates the
-trace; the transport block traces (about 5 MB each) are not kept. See the study's "OFDMA
+trace; the transport block traces (about 5 MB each) are not kept. See the paper's "OFDMA
 Scheduling and Beamforming" subsection; with cell-scan beamforming (`results/cellscan_*`) both
 schedulers carry 101.9 Mbps.
 
@@ -234,6 +236,26 @@ bit-identical (`results/replication.txt`, written by `scripts/run_replication.sh
 
 ### Expectations
 Expectations H1-H4 and their outcome are in `HYPOTHESES.md`.
+
+## Citation
+If you use this code or data, please cite the paper:
+
+A. Yılmaz and Y. Özen, "Time Division Duplex Pattern Efficiency for Uplink-Heavy AI Device
+Traffic in 5G New Radio," in *ForisConf December 2026 Proceedings Book*, online, 15-16 Dec. 2026,
+pp. 72-77, ISBN 978-625-02-0202-9. Available: https://forisconf.org/proceedings/2026-12
+
+```bibtex
+@inproceedings{yilmaz2026tdd,
+  author    = {Y{\i}lmaz, Ali and {\"O}zen, Yunus},
+  title     = {Time Division Duplex Pattern Efficiency for Uplink-Heavy {AI} Device Traffic in {5G} New Radio},
+  booktitle = {ForisConf December 2026 Proceedings Book},
+  year      = {2026},
+  month     = dec,
+  pages     = {72--77},
+  isbn      = {978-625-02-0202-9},
+  url       = {https://forisconf.org/proceedings/2026-12}
+}
+```
 
 ## License
 GPL-2.0-only, the license of ns-3 and the 5G-LENA module that the simulation is built on. See `LICENSE`.
