@@ -3,7 +3,8 @@
 Simulation code and results of the paper "Time Division Duplex Pattern Efficiency for
 Uplink-Heavy AI Device Traffic in 5G New Radio" (Ali Yılmaz and Yunus Özen, Yalova University),
 published in the [ForisConf December 2026 Proceedings Book](https://forisconf.org/proceedings/2026-12),
-pp. 72-77 (open access). See [Citation](#citation).
+pp. 72-77 (open access), DOI [10.5281/zenodo.25657053](https://doi.org/10.5281/zenodo.25657053).
+See [Citation](#citation).
 
 ## Question
 In a single 5G NR TDD cell with 20 users, as the share of uplink-heavy AI devices grows,
@@ -242,7 +243,7 @@ If you use this code or data, please cite the paper:
 
 A. Yılmaz and Y. Özen, "Time Division Duplex Pattern Efficiency for Uplink-Heavy AI Device
 Traffic in 5G New Radio," in *ForisConf December 2026 Proceedings Book*, online, 15-16 Dec. 2026,
-pp. 72-77, ISBN 978-625-02-0202-9. Available: https://forisconf.org/proceedings/2026-12
+pp. 72-77, ISBN 978-625-02-0202-9, doi: [10.5281/zenodo.25657053](https://doi.org/10.5281/zenodo.25657053).
 
 ```bibtex
 @inproceedings{yilmaz2026tdd,
@@ -253,7 +254,8 @@ pp. 72-77, ISBN 978-625-02-0202-9. Available: https://forisconf.org/proceedings/
   month     = dec,
   pages     = {72--77},
   isbn      = {978-625-02-0202-9},
-  url       = {https://forisconf.org/proceedings/2026-12}
+  doi       = {10.5281/zenodo.25657053},
+  url       = {https://doi.org/10.5281/zenodo.25657053}
 }
 ```
 
